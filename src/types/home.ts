@@ -39,6 +39,8 @@ export type NewsAssets = {
   main: string;
   sideTop: string;
   sideBottom: string;
+  slideDot: string;
+  slideDotActive: string;
   slideFrame: string;
   complexTitle: string;
   tabSprite: string;

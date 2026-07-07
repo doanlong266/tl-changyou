@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { TouchEvent as ReactTouchEvent, WheelEvent as ReactWheelEvent } from "react";
+import type { TouchEvent as ReactTouchEvent } from "react";
 import type { SlideId } from "@/types/home";
 
 export function useFullpageSlides(slideIds: SlideId[]) {
@@ -51,20 +51,6 @@ export function useFullpageSlides(slideIds: SlideId[]) {
       slideTo(activeSlideRef.current + direction);
     },
     [isDesktop, slideTo],
-  );
-
-  const handleWheel = useCallback(
-    (event: ReactWheelEvent<HTMLElement>) => {
-      const mostlyVertical = Math.abs(event.deltaY) >= Math.abs(event.deltaX);
-
-      if (!isDesktop() || Math.abs(event.deltaY) < 24 || !mostlyVertical) {
-        return;
-      }
-
-      event.preventDefault();
-      moveBy(event.deltaY > 0 ? 1 : -1);
-    },
-    [isDesktop, moveBy],
   );
 
   const handleTouchStart = useCallback((event: ReactTouchEvent<HTMLElement>) => {
@@ -138,13 +124,26 @@ export function useFullpageSlides(slideIds: SlideId[]) {
       }
     };
 
+    const handleWindowWheel = (event: WheelEvent) => {
+      const mostlyVertical = Math.abs(event.deltaY) >= Math.abs(event.deltaX);
+
+      if (!media.matches || Math.abs(event.deltaY) < 24 || !mostlyVertical) {
+        return;
+      }
+
+      event.preventDefault();
+      moveBy(event.deltaY > 0 ? 1 : -1);
+    };
+
     applyOverflow();
     media.addEventListener("change", applyOverflow);
     window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("wheel", handleWindowWheel, { passive: false });
 
     return () => {
       media.removeEventListener("change", applyOverflow);
       window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("wheel", handleWindowWheel);
       document.documentElement.style.overflow = htmlOverflow;
       document.body.style.overflow = bodyOverflow;
 
@@ -159,7 +158,6 @@ export function useFullpageSlides(slideIds: SlideId[]) {
     handlers: {
       onTouchEnd: handleTouchEnd,
       onTouchStart: handleTouchStart,
-      onWheel: handleWheel,
     },
     isFullpage,
     slideTo,

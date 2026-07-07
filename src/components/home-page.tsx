@@ -18,7 +18,6 @@ export function HomePage({ data }: HomePageProps) {
       className="min-h-screen bg-[#050505] text-zinc-950 lg:fixed lg:inset-0 lg:h-svh lg:overflow-hidden"
       onTouchEnd={handlers.onTouchEnd}
       onTouchStart={handlers.onTouchStart}
-      onWheel={handlers.onWheel}
     >
       <SiteNav activeSlide={activeSlide} assets={data.hero.assets} items={data.navItems} onNavigate={slideTo} />
 

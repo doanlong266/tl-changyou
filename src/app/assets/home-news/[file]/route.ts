@@ -20,6 +20,8 @@ const allowedFiles = new Set([
   "rail-icon-6.png",
   "rail-newbie.png",
   "rail-rank.png",
+  "slide-dot-active.png",
+  "slide-dot.png",
   "slide-frame.png",
   "tab-sprite.png",
 ]);

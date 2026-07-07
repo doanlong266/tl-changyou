@@ -34,6 +34,8 @@ export const homeData = {
       main: "/assets/home-news/banner-main.jpg",
       sideTop: "/assets/home-news/banner-side-top.jpg",
       sideBottom: "/assets/home-news/banner-side-bottom.jpg",
+      slideDot: "/assets/home-news/slide-dot.png",
+      slideDotActive: "/assets/home-news/slide-dot-active.png",
       slideFrame: "/assets/home-news/slide-frame.png",
       complexTitle: "/assets/home-news/complex-title.png",
       tabSprite: "/assets/home-news/tab-sprite.png",

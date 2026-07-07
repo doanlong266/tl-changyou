@@ -1,5 +1,6 @@
 import Image from "next/image";
-import type { NewsAssets, NewsData, NewsItem, PromoCardData, QuickRailButton } from "@/types/home";
+import { NewsPanel } from "@/components/news-panel";
+import type { NewsAssets, NewsData, PromoCardData, QuickRailButton } from "@/types/home";
 
 type NewsPageProps = {
   data: NewsData;
@@ -46,15 +47,19 @@ export function NewsPage({ data }: NewsPageProps) {
 
           <div className="grid gap-3">
             {data.promos.map((promo) => (
-              <PromoCard key={promo.title} promo={promo} />
+              <PromoCard assets={assets} key={promo.title} promo={promo} />
             ))}
           </div>
         </div>
 
-        <div aria-hidden="true" className="mt-4 flex justify-center gap-6">
-          <span className="size-3 rotate-45 border border-[#adc4c6]" />
-          <span className="size-3 rotate-45 border border-[#c57d25] bg-[#c57d25]/35" />
-          <span className="size-3 rotate-45 border border-[#adc4c6]" />
+        <div aria-hidden="true" className="mt-[18px] flex justify-center gap-[30px]">
+          {[assets.slideDot, assets.slideDotActive, assets.slideDot].map((dot, index) => (
+            <span
+              className="h-[17px] w-[22px] bg-contain bg-center bg-no-repeat"
+              key={`${dot}-${index}`}
+              style={{ backgroundImage: `url(${dot})` }}
+            />
+          ))}
         </div>
 
         <div className="mt-4 grid gap-10 lg:grid-cols-2 lg:gap-12">
@@ -70,19 +75,22 @@ export function NewsPage({ data }: NewsPageProps) {
           ))}
         </div>
 
-        <div aria-hidden="true" className="mx-auto mt-8 flex w-64 items-center justify-center gap-4 opacity-70">
-          <span className="h-px flex-1 bg-[#6d98ac]" />
-          <span className="relative size-6 rotate-45 border-2 border-[#6d98ac]">
-            <span className="absolute left-1/2 top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 bg-[#6d98ac]" />
+        <div aria-hidden="true" className="mx-auto mt-7 flex w-[258px] items-center justify-center opacity-75">
+          <span className="h-px flex-1 bg-[#6d98ac]/70" />
+          <span className="relative mx-5 size-8">
+            <span className="absolute left-1/2 top-1/2 size-[21px] -translate-x-1/2 -translate-y-1/2 rotate-45 border-[3px] border-[#6d98ac]" />
+            <span className="absolute left-1/2 top-1/2 size-[7px] -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#6d98ac]" />
+            <span className="absolute left-0 top-1/2 h-px w-3 -translate-y-1/2 bg-[#6d98ac]" />
+            <span className="absolute right-0 top-1/2 h-px w-3 -translate-y-1/2 bg-[#6d98ac]" />
           </span>
-          <span className="h-px flex-1 bg-[#6d98ac]" />
+          <span className="h-px flex-1 bg-[#6d98ac]/70" />
         </div>
       </div>
     </section>
   );
 }
 
-function PromoCard({ promo }: { promo: PromoCardData }) {
+function PromoCard({ assets, promo }: { assets: Pick<NewsAssets, "tabSprite">; promo: PromoCardData }) {
   return (
     <a
       aria-label={promo.title}
@@ -99,77 +107,13 @@ function PromoCard({ promo }: { promo: PromoCardData }) {
         src={promo.image}
         unoptimized
       />
-      <span className="absolute left-0 top-0 bg-[#f5dfa3]/95 px-3 py-1.5 text-lg text-[#3d2504] shadow">
+      <span
+        className="pointer-events-none absolute left-0 top-0 h-[41px] w-[105px] whitespace-nowrap bg-no-repeat text-center text-[18px] leading-[40px] text-[#29241f]"
+        style={{ backgroundImage: `url(${assets.tabSprite})`, backgroundPosition: "left -130px" }}
+      >
         {promo.label}
       </span>
     </a>
-  );
-}
-
-function NewsPanel({
-  assets,
-  items,
-  showMore = false,
-  tabs,
-  wideTitle = false,
-}: {
-  assets: Pick<NewsAssets, "complexTitle" | "tabSprite">;
-  items: NewsItem[];
-  showMore?: boolean;
-  tabs: string[];
-  wideTitle?: boolean;
-}) {
-  return (
-    <section>
-      <div className="flex h-[63px] items-start border-b-2 border-[#8da9bb]/20">
-        {tabs.map((tab, index) => {
-          const activeStyle =
-            index === 0
-              ? wideTitle
-                ? { backgroundImage: `url(${assets.complexTitle})`, backgroundSize: "100% 100%" }
-                : { backgroundImage: `url(${assets.tabSprite})`, backgroundPosition: "left top" }
-              : undefined;
-
-          return (
-            <a
-              className={`relative flex items-center justify-center whitespace-nowrap text-[25px] font-semibold transition ${
-                index === 0
-                  ? wideTitle
-                    ? "h-[52px] w-[183px] text-white"
-                    : "h-[63px] w-[110px] bg-no-repeat text-white"
-                  : "h-[63px] w-[124px] text-[#1f2629] hover:text-[#0d5a7a]"
-              }`}
-              href="#news"
-              key={tab}
-              style={activeStyle}
-            >
-              <span>{tab}</span>
-            </a>
-          );
-        })}
-
-        {showMore ? (
-          <a className="ml-auto flex h-[52px] items-center gap-2 pr-2 text-[24px] font-semibold text-[#7f94a5]/70" href="#news">
-            Xem thêm
-            <span className="grid size-6 place-items-center rounded-full border border-[#7f94a5] text-base">+</span>
-          </a>
-        ) : null}
-      </div>
-
-      <div className="grid gap-0 px-3 pt-2">
-        {items.map((item) => (
-          <a
-            className="flex h-14 items-center border-b border-white/25 text-[19px] transition hover:text-[#c53e09]"
-            href="#news"
-            key={item.title}
-          >
-            <span className="shrink-0 text-[#a47513]">[{item.tag}]</span>
-            <span className={`ml-2 min-w-0 flex-1 truncate ${item.important ? "text-red-600" : ""}`}>{item.title}</span>
-            <span className="ml-4 shrink-0 text-lg text-[#34414a]/70">{item.date}</span>
-          </a>
-        ))}
-      </div>
-    </section>
   );
 }
 
